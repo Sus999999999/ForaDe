@@ -1,4 +1,4 @@
-package com.example.forade
+package com.forade.app
 
 import io.flutter.embedding.android.FlutterActivity
 

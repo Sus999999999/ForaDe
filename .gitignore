@@ -53,3 +53,10 @@ app.*.map.json
 android/app/google-services.json
 plan_de_implementacion.txt
 PLAN_DE_IMPLEMENTACION.txt
+
+# Archivos locales de firma y secretos
+key.properties
+android/key.properties
+*.jks
+*.keystore
+.env

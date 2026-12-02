@@ -1,7 +1,46 @@
 # ForaDe
 
-Jesus Alberto Manazano Garcia <br>
-Omar Enrique Cano Gomez <br>
+**Autores:**
+- Jesus Alberto Manazano Garcia
+- Omar Enrique Cano Gomez
+
+Aplicación móvil desarrollada en **Flutter** con backend en **Supabase** y mapas con **OpenStreetMap** para buscar, publicar y gestionar departamentos en renta, con chat en tiempo real e historial de estancias.
+
+---
+
+## Ficha de distribución
+
+- **Título:** ForaDe
+- **Versión actual:** `1.0.0+1`
+- **Categoría:** Estilo de vida / Bienes raíces / Vivienda
+- **Plataforma:** Android (APK firmado)
+- **Descripción corta:** Encuentra, publica y gestiona departamentos en renta con mapa interactivo y chat en tiempo real.
+- **Descripción completa:** ForaDe conecta a personas que buscan un departamento (*rentadores*) con propietarios (*renteros*). Permite explorar opciones cercanas en un mapa interactivo con ubicación GPS, filtrar y guardar favoritos, consultar detalles y fotografías reales, comunicarse mediante chat en tiempo real y llevar el control de estancias. Incluye panel de administración para moderación y gestión de usuarios e inmuebles.
+
+### Permisos y nota de privacidad
+
+ForaDe solicita únicamente los permisos necesarios para su funcionamiento:
+- **Internet (`INTERNET`):** Conexión con Supabase (autenticación, base de datos, almacenamiento de fotos y chat en tiempo real) y carga de mapas de OpenStreetMap.
+- **Ubicación (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`):** Mostrar departamentos cercanos a tu posición actual y permitir ubicar inmuebles en el mapa.
+- **Notificaciones (`POST_NOTIFICATIONS`):** Mostrar avisos locales sobre mensajes nuevos y actualizaciones de estancias.
+- **Cámara / Galería:** Seleccionar o tomar fotografías para el perfil y la publicación de departamentos (cuando el usuario elige subir una imagen).
+
+**Privacidad:** Los datos de registro (nombre, correo, rol y foto de perfil) y la información de departamentos/mensajes se almacenan de forma segura en Supabase con políticas de control de acceso (RLS) y autenticación JWT. No se comparten datos personales con terceros con fines publicitarios.
+
+---
+
+## Instalación desde GitHub Releases (Android)
+
+1. Entra a la sección **[Releases](https://github.com/Sus999999999/ForaDe/releases)** del repositorio.
+2. Descarga el archivo `app-release.apk` de la versión más reciente (por ejemplo `v1.0.0`).
+3. En tu dispositivo Android, abre el archivo descargado; si el sistema lo solicita, autoriza la instalación desde tu navegador o gestor de archivos (*Instalar aplicaciones desconocidas*).
+4. Completa la instalación y abre **ForaDe**.
+
+> **Nota para compilación local:** El repositorio excluye el archivo `android/key.properties` y el keystore (`.jks`) por seguridad. Para generar un APK de producción localmente, configura `android/key.properties` con tu propia firma y ejecuta `flutter build apk --release`.
+
+---
+
+## Capturas de pantalla
 
 Splash Screen <br>
 <img width="209" height="429" alt="image" src="https://github.com/user-attachments/assets/e6307aff-d215-48b1-bccd-3f4b0d07d377" />
