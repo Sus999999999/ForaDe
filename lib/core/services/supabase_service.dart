@@ -590,36 +590,10 @@ class SupabaseService {
         debugPrint('⚠️ No se pudo actualizar updated_at de la conversación: $e');
       }
 
-      // Intentar disparar push en segundo plano para el destinatario
-      _triggerPushNotification(
-        conversationId: conversationId,
-        senderId: user.id,
-        text: body,
-      );
-
       return ChatMessage.fromMap(res);
     } catch (e) {
       debugPrint('❌ Error al enviar mensaje en Supabase: $e');
       return null;
-    }
-  }
-
-  /// Dispara la función de notificaciones push de Supabase hacia Firebase
-  Future<void> _triggerPushNotification({
-    required String conversationId,
-    required String senderId,
-    required String text,
-  }) async {
-    try {
-      await _client.functions.invoke('chat-push-notification', body: {
-        'record': {
-          'conversation_id': conversationId,
-          'sender_id': senderId,
-          'text': text,
-        },
-      });
-    } catch (e) {
-      debugPrint('ℹ️ [PushNotification] Invocación de Edge Function: $e');
     }
   }
 
@@ -818,17 +792,5 @@ class SupabaseService {
     } catch (e) {
       debugPrint('❌ Error al finalizar renta en Supabase: $e');
     }
-  }
-
-  /// Guarda o actualiza el token de notificaciones FCM en el perfil.
-  Future<void> saveFcmToken(String token) async {
-    final user = currentUser;
-    if (user == null || token.trim().isEmpty) return;
-
-    try {
-      await _client.from('profiles').update({
-        'fcm_token': token.trim(),
-      }).eq('id', user.id);
-    } catch (_) {}
   }
 }

@@ -149,7 +149,6 @@ class AppState extends ChangeNotifier {
         await _loadFavoritesFromSupabase();
         await _loadChatsFromSupabase();
         await _loadStaysFromSupabase();
-        NotificationService.instance.syncTokenWithCurrentUser();
         _startGlobalChatListener();
         _startGlobalChatListener();
       }
@@ -250,7 +249,6 @@ class AppState extends ChangeNotifier {
         await _loadFavoritesFromSupabase();
         await _loadChatsFromSupabase();
         await _loadStaysFromSupabase();
-        NotificationService.instance.syncTokenWithCurrentUser();
         _startGlobalChatListener();
         await autoRestoreLocation();
         notifyListeners();
